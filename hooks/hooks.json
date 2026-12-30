@@ -1,0 +1,29 @@
+{
+  "description": "Guards sessions where the chief of staff was started, and agent-company specialists anywhere. Ignores everything else.",
+  "hooks": {
+    "UserPromptExpansion": [
+      {
+        "matcher": "agent-company:chief",
+        "hooks": [
+          { "type": "command", "command": "\"${CLAUDE_PLUGIN_ROOT}\"/hooks/guard.sh open", "timeout": 15, "onFailure": "block" }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Bash|mcp__.*",
+        "hooks": [
+          { "type": "command", "command": "\"${CLAUDE_PLUGIN_ROOT}\"/hooks/guard.sh check", "timeout": 15, "onFailure": "block" }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Bash|mcp__.*",
+        "hooks": [
+          { "type": "command", "command": "\"${CLAUDE_PLUGIN_ROOT}\"/hooks/guard.sh check", "timeout": 15 }
+        ]
+      }
+    ]
+  }
+}

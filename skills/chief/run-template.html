@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; font-src data:; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<title>{{short title}}</title>
+<link rel="stylesheet" href="../page-kit/fonts.css">
+<link rel="stylesheet" href="../page-kit/page.css">
+<script src="../page-kit/page.js" defer></script>
+</head>
+<body>
+<header class="cover">
+<h1>{{short title}}</h1>
+<p class="lede">{{what will be true when this is done, one sentence}}</p>
+<dl class="facts">
+<div><dt>Status</dt><dd>{{Planning, Building, Verifying, Waiting for you or Done}}</dd></div>
+<div><dt>Size</dt><dd>{{S, M or L}}</dd></div>
+<div><dt>Risk</dt><dd>{{None, or what}}</dd></div>
+<div><dt>Source</dt><dd>{{ticket link or "Request in chat"}}</dd></div>
+<div><dt>Branch</dt><dd>{{name}}</dd></div>
+</dl>
+</header>
+<main>
+<section>
+<h2 id="next">Next step</h2>
+<div class="note" data-tone="decision">
+<p>{{the one next step, and who takes it}}</p>
+</div>
+</section>
+<section>
+<h2 id="acceptance">Acceptance</h2>
+<ul class="checks">
+<li data-state="todo">
+<p><strong>AC-1</strong> {{situation, then observable result}}</p>
+<p>{{who checked, what they ran, what they saw}}</p>
+</li>
+</ul>
+</section>
+<section>
+<h2 id="plan">Plan</h2>
+<p>{{the approach and why}}</p>
+<ol class="steps">
+<li>
+<h3>{{slice}}</h3>
+<p>{{owner}}, covers AC-1. Files: <code>{{paths}}</code></p>
+</li>
+</ol>
+</section>
+<section>
+<h2 id="decisions">Decisions</h2>
+<table>
+<thead><tr><th>Decision</th><th>Because</th><th>Date</th></tr></thead>
+<tbody>
+<tr><td>{{decision}}</td><td>{{reason}}</td><td>{{date}}</td></tr>
+</tbody>
+</table>
+</section>
+<section>
+<h2 id="undo">Risks and undo</h2>
+<p>{{what could go wrong, how to undo it, what only you can do}}</p>
+</section>
+</main>
+</body>
+</html>

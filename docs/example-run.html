@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; font-src data:; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<title>Example run: CSV export</title>
+<link rel="stylesheet" href="page-kit/fonts.css">
+<link rel="stylesheet" href="page-kit/page.css">
+<script src="page-kit/page.js" defer></script>
+</head>
+<body>
+<header class="cover">
+<nav class="site" aria-label="Site">
+<a href="index.html">Agentic Software Company</a>
+<a href="example-run.html" aria-current="page">Example run</a>
+<a href="components.html">Page kit</a>
+<a href="https://github.com/doubleppereira/agentic-software-company">GitHub</a>
+</nav>
+<h1>CSV export for orders</h1>
+<p class="lede">Shop staff can download the orders they see as a spreadsheet file.</p>
+<dl class="facts">
+<div><dt>Status</dt><dd>Waiting for you</dd></div>
+<div><dt>Size</dt><dd>M</dd></div>
+<div><dt>Risk</dt><dd>Personal data</dd></div>
+<div><dt>Source</dt><dd>Request in chat</dd></div>
+<div><dt>Branch</dt><dd>feat/order-export</dd></div>
+</dl>
+<ul class="team">
+<li data-job="plan">Staff engineer</li>
+<li data-job="make">Senior backend</li>
+<li data-job="make">Senior frontend</li>
+<li data-job="check">QA engineer</li>
+<li data-job="check">Code reviewer</li>
+<li data-job="check">Security engineer</li>
+</ul>
+<p><small>Invented example. It shows the page a run leaves you, not a real project.</small></p>
+</header>
+<main>
+<section>
+<h2 id="next">Next step</h2>
+<div class="note" data-tone="decision">
+<p><strong>Your call: open a pull request?</strong> Four criteria pass. AC-5 could not be checked, because the test shop has no order in a second currency.</p>
+</div>
+</section>
+<section>
+<h2 id="acceptance">Acceptance</h2>
+<ul class="checks">
+<li data-state="pass">
+<p><strong>AC-1</strong> On the orders page, choosing Export downloads the filtered orders as a CSV file.</p>
+<p>QA filtered by March, exported, and opened the file: 42 rows on screen, 42 in the file.</p>
+</li>
+<li data-state="pass">
+<p><strong>AC-2</strong> A name with a comma, quote or line break stays in one column.</p>
+<p>QA exported a customer named <code>Silva, "Ana"</code> and opened it in two spreadsheet programs.</p>
+</li>
+<li data-state="pass">
+<p><strong>AC-3</strong> A cell that starts with <code>=</code> is not run as a formula.</p>
+<p>Failed in round 1: <code>=1+1</code> showed 2. Fixed by the backend engineer, checked again by QA.</p>
+</li>
+<li data-state="pass">
+<p><strong>AC-4</strong> Someone who cannot see an order cannot export it.</p>
+<p>Security called the export address directly as a viewer of another shop: 403, empty body.</p>
+</li>
+<li data-state="unverified">
+<p><strong>AC-5</strong> Amounts keep the currency of the order.</p>
+<p>A unit test covers it. No real order in a second currency was available to try.</p>
+</li>
+</ul>
+</section>
+<section>
+<h2 id="plan">Plan</h2>
+<p>Build the file on the server from the query the page already uses, so the export can never show more than the page does.</p>
+<ol class="steps">
+<li><h3>Export endpoint</h3><p>Senior backend, covers AC-1 to AC-5. Files: <code>src/orders/export.ts</code></p></li>
+<li><h3>Export button</h3><p>Senior frontend, covers AC-1. Files: <code>src/pages/orders.tsx</code></p></li>
+</ol>
+</section>
+<section>
+<h2 id="decisions">Decisions</h2>
+<table>
+<thead><tr><th>Decision</th><th>Because</th><th>Date</th></tr></thead>
+<tbody>
+<tr><td>Build the file on the server</td><td>The page only holds 50 rows, the export needs them all</td><td>4 May</td></tr>
+<tr><td>Stop at 10,000 rows, with a message</td><td>Larger files time out on the current host</td><td>4 May</td></tr>
+<tr><td>No new CSV library</td><td>The project already ships one</td><td>4 May</td></tr>
+</tbody>
+</table>
+</section>
+<section>
+<h2 id="undo">Risks and undo</h2>
+<p>No data changes and no migration. To undo it, revert the pull request. A very large export can slow the orders database for a few seconds, which is why it stops at 10,000 rows.</p>
+</section>
+</main>
+<footer>
+<p>MIT licence. <a href="https://github.com/doubleppereira/agentic-software-company">Source on GitHub</a></p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; font-src data:; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<title>Agentic Software Company</title>
+<link rel="stylesheet" href="page-kit/fonts.css">
+<link rel="stylesheet" href="page-kit/page.css">
+<script src="page-kit/page.js" defer></script>
+</head>
+<body>
+<header class="cover">
+<nav class="site" aria-label="Site">
+<a href="index.html" aria-current="page">Agentic Software Company</a>
+<a href="example-run.html">Example run</a>
+<a href="components.html">Page kit</a>
+<a href="https://github.com/doubleppereira/agentic-software-company">GitHub</a>
+</nav>
+<h1>A software company inside Claude Code</h1>
+<p class="lede">You talk to one Chief of Staff. They call only the specialists the work needs, have it checked independently, and stop for you before anything ships.</p>
+<div class="company">
+<fieldset class="sizes">
+<legend>Pick a size to see who gets called</legend>
+<label><input type="radio" name="size" value="xs">XS</label>
+<label><input type="radio" name="size" value="s">S</label>
+<label><input type="radio" name="size" value="m" checked>M</label>
+<label><input type="radio" name="size" value="l">L</label>
+<label><input type="checkbox" value="risk">Risky</label>
+</fieldset>
+<div class="called" aria-live="polite">
+<p data-for="xs">An obvious edit in one place. The Chief does it alone.</p>
+<p data-for="s">One area, clear approach. One maker, whichever fits the work, then QA.</p>
+<p data-for="m">Several areas, or a real design choice. The staff engineer designs it, makers build it, two checkers look at it.</p>
+<p data-for="l">A new capability, or an unclear goal. Product first, then slice by slice. You approve the plan.</p>
+<p data-for="risk">Login, money, personal data, deletion or public infrastructure: security joins and you approve the plan, whatever the size.</p>
+</div>
+<ol class="lanes">
+<li>
+<p>Runs it</p>
+<ul>
+<li data-job="lead" data-from="xs s m l risk">Chief of Staff</li>
+</ul>
+</li>
+<li>
+<p>Decide</p>
+<ul>
+<li data-job="plan" data-from="l">Product manager</li>
+<li data-job="plan" data-from="m l">Staff engineer</li>
+</ul>
+</li>
+<li>
+<p>Make</p>
+<ul>
+<li data-job="make" data-from="s m l">Senior frontend</li>
+<li data-job="make" data-from="m l">Senior backend</li>
+<li data-job="make" data-from="l">Senior SRE</li>
+<li data-job="make" data-from="l">Technical writer</li>
+</ul>
+</li>
+<li>
+<p>Check</p>
+<ul>
+<li data-job="check" data-from="s m l">QA engineer</li>
+<li data-job="check" data-from="m l">Code reviewer</li>
+<li data-job="check" data-from="risk">Security engineer</li>
+</ul>
+</li>
+</ol>
+</div>
+</header>
+<main>
+<section>
+<h2 id="install">Install it with one line</h2>
+<p>You need Claude Code 2.1.295 or newer and Node 22.18 or newer. Run this in a terminal:</p>
+<pre><code>claude plugin marketplace add doubleppereira/agentic-software-company &amp;&amp; claude plugin install agent-company@agentic-software-company</code></pre>
+<p>Or inside Claude Code:</p>
+<pre><code>/plugin marketplace add doubleppereira/agentic-software-company
+/plugin install agent-company@agentic-software-company</code></pre>
+<p>There are no config files and no accounts. It works in any repo and any language. To remove it:</p>
+<pre><code>claude plugin uninstall agent-company@agentic-software-company</code></pre>
+</section>
+<section>
+<h2 id="use">Ask the Chief of Staff</h2>
+<pre><code>/agent-company:chief add CSV export to the orders page</code></pre>
+<table>
+<thead><tr><th>You type</th><th>What happens</th></tr></thead>
+<tbody>
+<tr><td><code>/agent-company:chief &lt;request&gt;</code></td><td>Does the work, end to end</td></tr>
+<tr><td><code>/agent-company:chief &lt;ticket link&gt;</code></td><td>Same, starting from a ticket</td></tr>
+<tr><td><code>/agent-company:chief plan &lt;request&gt;</code></td><td>Stops after the plan</td></tr>
+<tr><td><code>/agent-company:chief review [PR]</code></td><td>Checks a diff, changes nothing</td></tr>
+<tr><td><code>/agent-company:chief resume</code></td><td>Picks up the last unfinished run</td></tr>
+<tr><td><code>@agent-agent-company:qa-engineer check the login page</code></td><td>Calls one specialist directly</td></tr>
+<tr><td><code>/agent-company:pages write a guide to our API</code></td><td>Writes one document, without the team</td></tr>
+</tbody>
+</table>
+</section>
+<section>
+<h2 id="run">You decide twice, the team does the rest</h2>
+<ol class="steps">
+<li><h3>Size</h3><p>The Chief reads just enough code to pick the smallest team that can do the work well.</p></li>
+<li><h3>Plan</h3><p>Each run gets numbered acceptance criteria. <strong>You approve the plan</strong> only when the work is large, risky or hard to undo.</p></li>
+<li><h3>Build</h3><p>Makers work test-first. One writer at a time, unless the slices are truly independent.</p></li>
+<li><h3>Check</h3><p>Checkers get the criteria and the diff, never the maker's explanation. "Could not verify" does not count as a pass. After two failed rounds on the same problem, it comes to you.</p></li>
+<li><h3>Ship</h3><p><strong>You approve shipping, always.</strong> The Chief can then open a pull request. Merging and deploying stay yours.</p></li>
+</ol>
+<p>Every run keeps one page with its status, criteria, proof and decisions. You read it to decide, and the Chief reads it to continue after a break. It lives in <code>.agent-company/runs/</code> and stays out of git. <a href="example-run.html">See an example run</a>.</p>
+</section>
+<section>
+<h2 id="team">Nine specialists, called only when needed</h2>
+<table>
+<thead><tr><th>Seat</th><th>Agent</th><th>Can edit files</th></tr></thead>
+<tbody>
+<tr><td>Chief of Staff</td><td>your main session</td><td>yes</td></tr>
+<tr><td>Product manager</td><td><code>product-manager</code></td><td>no</td></tr>
+<tr><td>Staff engineer</td><td><code>staff-engineer</code></td><td>no</td></tr>
+<tr><td>Senior frontend</td><td><code>senior-frontend</code></td><td>yes</td></tr>
+<tr><td>Senior backend</td><td><code>senior-backend</code></td><td>yes</td></tr>
+<tr><td>Senior SRE</td><td><code>senior-sre</code></td><td>yes</td></tr>
+<tr><td>Technical writer</td><td><code>technical-writer</code></td><td>yes</td></tr>
+<tr><td>QA engineer</td><td><code>qa-engineer</code></td><td>no</td></tr>
+<tr><td>Code reviewer</td><td><code>code-reviewer</code></td><td>no</td></tr>
+<tr><td>Security engineer</td><td><code>security-engineer</code></td><td>no</td></tr>
+</tbody>
+</table>
+<p>"No" means they have no edit tools. They can still run shell commands, because checking software means running it.</p>
+<p>Makers and QA run on Sonnet. The other seats use your session's model.</p>
+</section>
+<section>
+<h2 id="trackers">Your tickets stay readable</h2>
+<p>Agents that log every step into Linear, Jira or GitHub Issues bury the people who use them. This team keeps its state on the run page and only reads the tracker, with one exception: <strong>at most one comment per ticket, edited in place</strong>. Your tracker's own pull request integration moves the ticket.</p>
+<p>Change it under <strong>Tracker updates</strong> in <code>/config</code>, or add <code>--config tracker_updates=silent</code> to the install command. The choices are <code>one-comment</code>, the default, and <code>silent</code>, which never writes.</p>
+</section>
+<section>
+<h2 id="documents">Documents are pages, not Markdown</h2>
+<p>Plans, reports, guides and decision records come out as HTML with one shared design: light and dark, phone and print, a contents list, copy buttons. They open from disk, load nothing from the network and need no build.</p>
+<p>A checker refuses pages with broken links, unknown styles, missing proof labels or scripts smuggled in through ticket text. Files that tools read by name, such as <code>README.md</code> and <code>CLAUDE.md</code>, stay Markdown. If your project already builds its docs with a tool, the team uses that.</p>
+<p><a href="components.html">See every component of the page kit</a>.</p>
+</section>
+<section>
+<h2 id="enforced">What is enforced, and what is not</h2>
+<p>A hook reads each command before it runs. It is active only in sessions where you started the Chief, and for this plugin's specialists when you call them directly. Your project's own agents follow the specialist column during a run.</p>
+<table>
+<thead><tr><th>Action</th><th>Specialists</th><th>Chief</th></tr></thead>
+<tbody>
+<tr><td>Push a feature branch, open a pull request</td><td>blocked</td><td>allowed</td></tr>
+<tr><td>Push to <code>main</code>, <code>master</code> or <code>trunk</code>, force push, delete a branch</td><td>blocked</td><td>asks you</td></tr>
+<tr><td>Merge a pull request, publish a release, run a workflow</td><td>blocked</td><td>asks you</td></tr>
+<tr><td>Deploy with <code>terraform</code>, <code>kubectl</code>, <code>helm</code>, <code>npm publish</code> and similar</td><td>blocked</td><td>asks you</td></tr>
+<tr><td><code>git stash</code>, <code>git reset</code>, <code>git clean</code></td><td>blocked</td><td>normal permissions</td></tr>
+<tr><td>Open, drive or quit desktop apps with <code>open</code>, <code>osascript</code>, <code>killall</code> and similar</td><td>blocked</td><td>normal permissions</td></tr>
+<tr><td>First comment on a ticket</td><td>blocked</td><td>allowed, unless set to <code>silent</code></td></tr>
+<tr><td>Second comment on a ticket</td><td>blocked</td><td>blocked</td></tr>
+<tr><td>Change a ticket's status, labels or text</td><td>blocked</td><td>asks you, unless set to <code>silent</code></td></tr>
+</tbody>
+</table>
+<div class="note" data-tone="risk">
+<p><strong>This stops honest mistakes. It is not a sandbox.</strong> A script that hides a push inside another program gets past it, so protect your default branch on the server as well. Sizing, test-first work and the two approvals are instructions to the model, not enforced by code.</p>
+</div>
+<p>If Node is missing, the hook blocks shell commands during a run instead of letting everything through.</p>
+</section>
+<section>
+<h2 id="cost">More agents cost more</h2>
+<p>In <a href="https://www.anthropic.com/engineering/harness-design-long-running-apps">one published test</a>, a full multi-agent build cost about twenty times a solo run. That is why small work stays small here. For a typo, just ask Claude.</p>
+</section>
+<section>
+<h2 id="extend">Make it yours</h2>
+<p><strong>Add a specialist.</strong> Put an agent file in your project's <code>.claude/agents/</code>. The Chief prefers it over the built-in seat when it fits better. For example, a <code>senior-mobile.md</code> that knows your React Native setup.</p>
+<p><strong>Change the house rules.</strong> Specialists read your <code>CLAUDE.md</code>. Put your standards there, not in a fork.</p>
+<p><strong>Left out on purpose:</strong> schedulers and background polling, the tracker as a database, seats that only pass messages on, automatic merging.</p>
+</section>
+<section>
+<h2 id="sources">Where the ideas come from</h2>
+<ul>
+<li><a href="https://www.anthropic.com/engineering/building-effective-agents">Building effective agents</a>: start simple, add agents only when they pay off</li>
+<li><a href="https://www.anthropic.com/engineering/harness-design-long-running-apps">Harness design for long-running apps</a>: separate the maker from the judge</li>
+<li><a href="https://cognition.com/blog/dont-build-multi-agents">Don't build multi-agents</a>: parallel writers make conflicting decisions</li>
+<li><a href="https://dsifry.github.io/metaswarm">metaswarm</a>: a checklist is not enforcement</li>
+<li><a href="https://github.com/daopapp/software-factory">software-factory</a>: order work by dependency, not by stage</li>
+</ul>
+</section>
+</main>
+<footer>
+<p>MIT licence. <a href="https://github.com/doubleppereira/agentic-software-company">Source on GitHub</a></p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "name": "agentic-software-company",
+  "owner": {
+    "name": "Pedro Pereira"
+  },
+  "description": "Agentic Software Company: a small software company of agents inside Claude Code.",
+  "plugins": [
+    {
+      "name": "agent-company",
+      "source": "./",
+      "description": "Chief of Staff plus specialists. Two human gates. Quiet trackers. HTML docs."
+    }
+  ]
+}

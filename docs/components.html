@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; font-src data:; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<title>Page kit</title>
+<link rel="stylesheet" href="page-kit/fonts.css">
+<link rel="stylesheet" href="page-kit/page.css">
+<script src="page-kit/page.js" defer></script>
+</head>
+<body>
+<header class="cover">
+<nav class="site" aria-label="Site">
+<a href="index.html">Agentic Software Company</a>
+<a href="example-run.html">Example run</a>
+<a href="components.html" aria-current="page">Page kit</a>
+<a href="https://github.com/doubleppereira/agentic-software-company">GitHub</a>
+</nav>
+<h1>Documents people want to read</h1>
+<p class="lede">One small kit for every plan, report and guide the company writes. Each part below is live, with the code that makes it.</p>
+</header>
+<main>
+<section>
+<h2 id="use">Write HTML, the kit does the rest</h2>
+<p>Pages are plain semantic HTML with a few class names. In Claude Code, ask for a document and the <code>pages</code> skill writes it. By hand, copy <a href="https://github.com/doubleppereira/agentic-software-company/blob/main/skills/pages/template.html">the template</a>, write, and run:</p>
+<pre><code>agent-company-page docs/guide.html</code></pre>
+<p>That puts the kit next to the page and checks it. Claude Code has the command on its path once the plugin is installed. To send a page to someone, or to open it in a preview that loads one file only, make a copy that needs no other file:</p>
+<pre><code>agent-company-page --single docs/guide.html guide.html</code></pre>
+</section>
+<section>
+<h2 id="facts">Facts say where things stand</h2>
+<p>Status, owner, size or date. Best in the cover.</p>
+<dl class="facts">
+<div><dt>Status</dt><dd>Building</dd></div>
+<div><dt>Size</dt><dd>M</dd></div>
+<div><dt>Owner</dt><dd>Senior backend</dd></div>
+</dl>
+<pre><code>&lt;dl class="facts"&gt;
+&lt;div&gt;&lt;dt&gt;Status&lt;/dt&gt;&lt;dd&gt;Building&lt;/dd&gt;&lt;/div&gt;
+&lt;div&gt;&lt;dt&gt;Size&lt;/dt&gt;&lt;dd&gt;M&lt;/dd&gt;&lt;/div&gt;
+&lt;div&gt;&lt;dt&gt;Owner&lt;/dt&gt;&lt;dd&gt;Senior backend&lt;/dd&gt;&lt;/div&gt;
+&lt;/dl&gt;</code></pre>
+</section>
+<section>
+<h2 id="checks">Checks pair a promise with its proof</h2>
+<p>First line the criterion, second line what someone did and saw. The state is a word and a sign, never colour alone.</p>
+<ul class="checks">
+<li data-state="pass">
+<p>Export downloads the filtered orders.</p>
+<p>QA compared 42 rows on screen with 42 in the file.</p>
+</li>
+<li data-state="fail">
+<p>A viewer cannot export.</p>
+<p>Security got the file as a viewer.</p>
+</li>
+<li data-state="unverified">
+<p>Amounts keep their currency.</p>
+<p>No order in a second currency to try.</p>
+</li>
+<li data-state="todo">
+<p>The button works by keyboard.</p>
+<p>Not checked yet.</p>
+</li>
+</ul>
+<pre><code>&lt;ul class="checks"&gt;
+&lt;li data-state="pass"&gt;
+&lt;p&gt;Export downloads the filtered orders.&lt;/p&gt;
+&lt;p&gt;QA compared 42 rows on screen with 42 in the file.&lt;/p&gt;
+&lt;/li&gt;
+&lt;li data-state="fail"&gt;
+&lt;p&gt;A viewer cannot export.&lt;/p&gt;
+&lt;p&gt;Security got the file as a viewer.&lt;/p&gt;
+&lt;/li&gt;
+&lt;li data-state="unverified"&gt;
+&lt;p&gt;Amounts keep their currency.&lt;/p&gt;
+&lt;p&gt;No order in a second currency to try.&lt;/p&gt;
+&lt;/li&gt;
+&lt;li data-state="todo"&gt;
+&lt;p&gt;The button works by keyboard.&lt;/p&gt;
+&lt;p&gt;Not checked yet.&lt;/p&gt;
+&lt;/li&gt;
+&lt;/ul&gt;</code></pre>
+</section>
+<section>
+<h2 id="steps">Steps are for things that happen in order</h2>
+<p>If the order does not matter, use a plain list.</p>
+<ol class="steps">
+<li><h3>Add the column</h3><p>Safe while the old code runs.</p></li>
+<li><h3>Switch the code</h3><p>Reads the new column, writes both.</p></li>
+<li><h3>Drop the old column</h3><p>One week later.</p></li>
+</ol>
+<pre><code>&lt;ol class="steps"&gt;
+&lt;li&gt;&lt;h3&gt;Add the column&lt;/h3&gt;&lt;p&gt;Safe while the old code runs.&lt;/p&gt;&lt;/li&gt;
+&lt;li&gt;&lt;h3&gt;Switch the code&lt;/h3&gt;&lt;p&gt;Reads the new column, writes both.&lt;/p&gt;&lt;/li&gt;
+&lt;li&gt;&lt;h3&gt;Drop the old column&lt;/h3&gt;&lt;p&gt;One week later.&lt;/p&gt;&lt;/li&gt;
+&lt;/ol&gt;</code></pre>
+</section>
+<section>
+<h2 id="notes">Notes hold what the reader must not miss</h2>
+<p>Three tones. More than two on a page and nobody reads them.</p>
+<div class="note"><p>Exports stop at 10,000 rows.</p></div>
+<div class="note" data-tone="decision"><p><strong>Your call:</strong> keep the old address for one more release?</p></div>
+<div class="note" data-tone="risk"><p><strong>This deletes data.</strong> Take a backup first.</p></div>
+<pre><code>&lt;div class="note"&gt;&lt;p&gt;Exports stop at 10,000 rows.&lt;/p&gt;&lt;/div&gt;
+&lt;div class="note" data-tone="decision"&gt;&lt;p&gt;&lt;strong&gt;Your call:&lt;/strong&gt; keep the old address for one more release?&lt;/p&gt;&lt;/div&gt;
+&lt;div class="note" data-tone="risk"&gt;&lt;p&gt;&lt;strong&gt;This deletes data.&lt;/strong&gt; Take a backup first.&lt;/p&gt;&lt;/div&gt;</code></pre>
+</section>
+<section>
+<h2 id="options">Options show a choice side by side</h2>
+<p>Mark the pick with <code>data-chosen</code>, and say why in the text.</p>
+<div class="options">
+<article data-chosen>
+<h3>Build on the server</h3>
+<p>Exports every row. Costs one new endpoint. Picked, because the page only holds 50 rows.</p>
+</article>
+<article>
+<h3>Build in the browser</h3>
+<p>No server work. Exports only what is on screen.</p>
+</article>
+</div>
+<pre><code>&lt;div class="options"&gt;
+&lt;article data-chosen&gt;
+&lt;h3&gt;Build on the server&lt;/h3&gt;
+&lt;p&gt;Exports every row. Costs one new endpoint. Picked, because the page only holds 50 rows.&lt;/p&gt;
+&lt;/article&gt;
+&lt;article&gt;
+&lt;h3&gt;Build in the browser&lt;/h3&gt;
+&lt;p&gt;No server work. Exports only what is on screen.&lt;/p&gt;
+&lt;/article&gt;
+&lt;/div&gt;</code></pre>
+</section>
+<section>
+<h2 id="figures">Figures carry two to four numbers</h2>
+<p>Say what each number counts. With more than four, use a table.</p>
+<dl class="figures">
+<div><dt>criteria checked</dt><dd>5</dd></div>
+<div><dt>passed</dt><dd>4</dd></div>
+<div><dt>rows in the largest export tried</dt><dd>9,840</dd></div>
+</dl>
+<pre><code>&lt;dl class="figures"&gt;
+&lt;div&gt;&lt;dt&gt;criteria checked&lt;/dt&gt;&lt;dd&gt;5&lt;/dd&gt;&lt;/div&gt;
+&lt;div&gt;&lt;dt&gt;passed&lt;/dt&gt;&lt;dd&gt;4&lt;/dd&gt;&lt;/div&gt;
+&lt;div&gt;&lt;dt&gt;rows in the largest export tried&lt;/dt&gt;&lt;dd&gt;9,840&lt;/dd&gt;&lt;/div&gt;
+&lt;/dl&gt;</code></pre>
+</section>
+<section>
+<h2 id="team">Shapes say who does what</h2>
+<p>Diamond runs it, triangle decides, square makes, circle checks.</p>
+<ul class="team">
+<li data-job="lead">Chief of Staff</li>
+<li data-job="plan">Staff engineer</li>
+<li data-job="make">Senior backend</li>
+<li data-job="check">QA engineer</li>
+</ul>
+<pre><code>&lt;ul class="team"&gt;
+&lt;li data-job="lead"&gt;Chief of Staff&lt;/li&gt;
+&lt;li data-job="plan"&gt;Staff engineer&lt;/li&gt;
+&lt;li data-job="make"&gt;Senior backend&lt;/li&gt;
+&lt;li data-job="check"&gt;QA engineer&lt;/li&gt;
+&lt;/ul&gt;</code></pre>
+</section>
+<section>
+<h2 id="tables">Tables label themselves on a phone</h2>
+<p>On a narrow screen each row becomes a block, and each cell shows its column name.</p>
+<table>
+<thead><tr><th>Size</th><th>Team</th><th>Plan approval</th></tr></thead>
+<tbody>
+<tr><td>S</td><td>One maker, QA</td><td>only if risky</td></tr>
+<tr><td>M</td><td>Staff engineer, makers, QA, reviewer</td><td>only if risky or hard to undo</td></tr>
+<tr><td>L</td><td>Adds the product manager</td><td>always</td></tr>
+</tbody>
+</table>
+<pre><code>&lt;table&gt;
+&lt;thead&gt;&lt;tr&gt;&lt;th&gt;Size&lt;/th&gt;&lt;th&gt;Team&lt;/th&gt;&lt;th&gt;Plan approval&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;&lt;td&gt;S&lt;/td&gt;&lt;td&gt;One maker, QA&lt;/td&gt;&lt;td&gt;only if risky&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;M&lt;/td&gt;&lt;td&gt;Staff engineer, makers, QA, reviewer&lt;/td&gt;&lt;td&gt;only if risky or hard to undo&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;L&lt;/td&gt;&lt;td&gt;Adds the product manager&lt;/td&gt;&lt;td&gt;always&lt;/td&gt;&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;</code></pre>
+</section>
+<section>
+<h2 id="details">Details hold what most readers skip</h2>
+<p>Never hide a risk or a caveat in one.</p>
+<details>
+<summary>Why not a queue?</summary>
+<p>Exports finish in under five seconds, so a queue would only add a place to fail.</p>
+</details>
+<pre><code>&lt;details&gt;
+&lt;summary&gt;Why not a queue?&lt;/summary&gt;
+&lt;p&gt;Exports finish in under five seconds, so a queue would only add a place to fail.&lt;/p&gt;
+&lt;/details&gt;</code></pre>
+</section>
+<section>
+<h2 id="company">The company chart</h2>
+<p>The chart on the <a href="index.html">front page</a> uses <code>company</code>, <code>sizes</code>, <code>called</code> and <code>lanes</code>. It lights up seats with plain CSS, no script. Read that page's source before you reuse it. It is made for the dark cover.</p>
+</section>
+<section>
+<h2 id="colours">Colours and type</h2>
+<p>Petrol carries the page, tomato marks what is made or chosen, pink marks checks and your decisions. Headings are Familjen Grotesk, text is Instrument Sans, both under the SIL Open Font License and included in the kit.</p>
+<p>To use your own brand, create <code>page-kit/brand.css</code> and link it after <code>page.css</code>. Override the variables at the top of <code>page.css</code>, or add classes of your own. The command never touches that file, and it keeps the rest of the kit up to date.</p>
+<pre><code>:root {
+  --field: #3a1d5c;
+  --tomato: #ffb000;
+}</code></pre>
+</section>
+</main>
+<footer>
+<p>MIT licence. <a href="https://github.com/doubleppereira/agentic-software-company">Source on GitHub</a></p>
+</footer>
+</body>
+</html>

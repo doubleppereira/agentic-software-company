@@ -1,0 +1,21 @@
+{
+  "name": "agentic-software-company",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A small software company inside Claude Code: one Chief of Staff, nine specialists, two human decisions.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "test": "node --test 'test/*.test.ts'",
+    "typecheck": "tsc --noEmit",
+    "check": "npm run typecheck && npm test"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "happy-dom": "^21.0.4",
+    "typescript": "^5.9.0"
+  }
+}

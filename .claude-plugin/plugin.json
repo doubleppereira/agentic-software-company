@@ -1,0 +1,33 @@
+{
+  "name": "agent-company",
+  "displayName": "Agentic Software Company",
+  "version": "0.1.0",
+  "description": "A small software company inside Claude Code. A Chief of Staff sizes the work, brings in only the specialists it needs, and stops for you at two gates.",
+  "author": {
+    "name": "Pedro Pereira",
+    "url": "https://github.com/doubleppereira"
+  },
+  "homepage": "https://doubleppereira.github.io/agentic-software-company/",
+  "repository": "https://github.com/doubleppereira/agentic-software-company",
+  "license": "MIT",
+  "keywords": [
+    "orchestrator",
+    "agents",
+    "software-factory",
+    "qa",
+    "code-review",
+    "workflow"
+  ],
+  "userConfig": {
+    "tracker_updates": {
+      "type": "string",
+      "title": "Tracker updates",
+      "description": "one-comment: at most one comment per ticket, edited in place. silent: never write to the tracker.",
+      "options": [
+        "one-comment",
+        "silent"
+      ],
+      "default": "one-comment"
+    }
+  }
+}
