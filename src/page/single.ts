@@ -1,5 +1,6 @@
 import { createHash } from "node:crypto";
 import { SECURITY_POLICY } from "./head-rules.ts";
+import { readTags } from "./html.ts";
 
 type SinglePage = { readonly html: string; readonly readFile: (path: string) => Buffer };
 
@@ -22,17 +23,21 @@ const embed = (path: string, picture: Buffer) => {
   return `data:${type};base64,${picture.toString("base64")}`;
 };
 
-const STYLE_LINK = /<link [^>]*href="([^"]+)"[^>]*>/g;
 const PICTURE = /(<img [^>]*src=)(["'])(?!data:)(.+?)\2/g;
 const SCRIPT = /<script [^>]*src="([^"]+)"[^>]*><\/script>\n?/;
 
 export const toSinglePage = ({ html, readFile }: SinglePage): string => {
   const read = (path = "") => readFile(path).toString("utf8");
-  const styles = [...html.matchAll(STYLE_LINK)].map(([, path]) => read(path));
+  const links = readTags(html)
+    .filter(({ name }) => name === "link")
+    .map(({ attributes, start, end }) => ({ path: attributes.get("href") ?? "", isIcon: attributes.get("rel") === "icon", start, end }));
+  const inline = ({ path, isIcon }: (typeof links)[number]) =>
+    isIcon ? `<link rel="icon" href="${embed(path, readFile(path))}">` : `<style>${read(path)}</style>`;
+  const styles = links.filter(({ isIcon }) => !isIcon).map(({ path }) => read(path));
   const script = read(SCRIPT.exec(html)?.[1]);
-  return html
+  return links
+    .reduceRight((page, link) => page.slice(0, link.start) + inline(link) + page.slice(link.end), html)
     .replace(SECURITY_POLICY, () => policyFor(styles, script))
-    .replace(STYLE_LINK, (_, path: string) => `<style>${read(path)}</style>`)
     .replace(SCRIPT, "")
     .replace("</body>", () => `<script>${script}</script>\n</body>`)
     .replace(PICTURE, (_, before: string, _quote: string, path: string) => `${before}"${embed(path, readFile(path))}"`);

@@ -99,6 +99,10 @@ describe("text copied from a ticket", () => {
   rejects("cannot load a style that poses as the kit", '<link rel="stylesheet" href="https://evil.test/page-kit/page.css">', /<link>/);
   rejects("cannot load a script that poses as the kit", '<script src="//evil.test/page-kit/page.js"></script>', /<script>/);
   rejects("cannot load a script that extends the kit's name", '<script src="page-kit/page.js.txt"></script>', /<script>/);
+  accepts("can have its own icon", '<link rel="icon" href="shot.png">');
+  rejects("cannot use an icon that is missing", '<link rel="icon" href="gone.svg">', /gone\.svg does not exist/);
+  rejects("cannot load a remote icon", '<link rel="icon" href="https://evil.test/i.svg">', /remote files are not allowed/);
+  rejects("cannot load a style that poses as an icon", '<link rel="icon stylesheet" href="shot.png">', /<link>/);
   rejects("cannot load a style without an address", "<link>", /<link>/);
   rejects("cannot load an unsafe remote picture", '<img alt="" src="http://evil.test/p.png">', /remote/);
   rejects("cannot hide a script link in a drawing", '<svg aria-hidden="true"><a xlink:href="javascript:steal()"></a></svg>', /javascript/);

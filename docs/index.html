@@ -5,26 +5,48 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; font-src data:; img-src 'self' data:; base-uri 'none'; form-action 'none'">
 <title>Agentic Software Company</title>
+<link rel="icon" href="brand/team-icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="page-kit/fonts.css">
 <link rel="stylesheet" href="page-kit/page.css">
+<link rel="stylesheet" href="home/home.css">
 <script src="page-kit/page.js" defer></script>
+<script src="home/home.js" defer></script>
 </head>
 <body>
-<header class="cover">
+<header id="story">
+<div id="stage" aria-hidden="true">
+<img src="brand/team-icon.svg" alt="" width="480" height="480">
+<canvas></canvas>
+</div>
+<div data-scene="meet">
+<div>
 <nav class="site" aria-label="Site">
-<a href="index.html" aria-current="page">Agentic Software Company</a>
+<a href="index.html" aria-current="page"><img src="brand/team-icon.svg" alt="" width="36" height="36">Agentic Software Company</a>
 <a href="example-run.html">Example run</a>
 <a href="components.html">Page kit</a>
 <a href="https://github.com/doubleppereira/agentic-software-company">GitHub</a>
 </nav>
 <h1>A software company inside Claude Code</h1>
-<p class="lede">You talk to one Chief of Staff. They call only the specialists the work needs, have it checked independently, and stop for you before anything ships.</p>
+<p>You talk to one Chief of Staff. They call only the specialists the work needs, have it checked independently, and stop for you before anything ships.</p>
+<p><a href="#install">Install it</a> <a href="example-run.html">See an example run</a></p>
+</div>
+</div>
+<section data-scene="ask">
+<div>
+<h2 id="ask">Type one line</h2>
+<p>The Chief reads just enough code to pick the smallest team that can do the work well.</p>
+<pre><code>/agent-company:chief add CSV export to the orders page</code></pre>
+</div>
+</section>
+<section data-scene="wake">
+<div>
+<h2 id="wake">They wake only who it needs</h2>
 <div class="company">
 <fieldset class="sizes">
-<legend>Pick a size to see who gets called</legend>
+<legend>Pick a size and see who wakes up</legend>
 <label><input type="radio" name="size" value="xs">XS</label>
-<label><input type="radio" name="size" value="s">S</label>
-<label><input type="radio" name="size" value="m" checked>M</label>
+<label><input type="radio" name="size" value="s" checked>S</label>
+<label><input type="radio" name="size" value="m">M</label>
 <label><input type="radio" name="size" value="l">L</label>
 <label><input type="checkbox" value="risk">Risky</label>
 </fieldset>
@@ -68,6 +90,29 @@
 </li>
 </ol>
 </div>
+</div>
+</section>
+<section data-scene="check">
+<div>
+<h2 id="check">Nobody grades their own work</h2>
+<p>QA gets your acceptance criteria and the diff, never the maker's explanation. "Could not verify" does not count as a pass.</p>
+</div>
+</section>
+<section data-scene="ship">
+<div>
+<h2 id="ship">Nothing ships without your yes</h2>
+<p>When you agree, the Chief opens a pull request. Merging and deploying stay yours.</p>
+<p><button type="button" id="yes">Yes, ship it</button></p>
+<p id="answer" role="status"></p>
+</div>
+</section>
+<section data-scene="hire">
+<div>
+<h2 id="hire">Agentic Software Company</h2>
+<p>One Chief, nine specialists. Hire them with one line.</p>
+<p><a href="#install">Install it</a></p>
+</div>
+</section>
 </header>
 <main>
 <section>
@@ -163,6 +208,16 @@
 <section>
 <h2 id="cost">More agents cost more</h2>
 <p>In <a href="https://www.anthropic.com/engineering/harness-design-long-running-apps">one published test</a>, a full multi-agent build cost about twenty times a solo run. That is why small work stays small here. For a typo, just ask Claude.</p>
+<p>Three runs on a small test shop, one each, with Claude Sonnet at API prices:</p>
+<table>
+<thead><tr><th>Request</th><th>Who worked</th><th>Cost</th></tr></thead>
+<tbody>
+<tr><td>A short staff guide</td><td>The Chief alone</td><td>$0.19</td></tr>
+<tr><td>Download orders as CSV</td><td>The Chief and three specialists</td><td>$1.56</td></tr>
+<tr><td>Let customers look up an order, ready for the public</td><td>The Chief and all nine specialists</td><td>$5.52</td></tr>
+</tbody>
+</table>
+<p>The last one took about an hour. Checking found a way to guess customers' names and a timing bug that passing tests had missed.</p>
 </section>
 <section>
 <h2 id="extend">Make it yours</h2>
@@ -182,7 +237,9 @@
 </section>
 </main>
 <footer>
-<p>MIT licence. <a href="https://github.com/doubleppereira/agentic-software-company">Source on GitHub</a></p>
+<img src="brand/team-dark.svg" alt="An orange diamond with eyes, the Chief, stands on nine blocks with eyes, the specialists. Together they form a building with a door." width="121" height="180" loading="lazy">
+<p>One Chief calls the team, the team becomes the company, and the door is open for you.</p>
+<p>MIT licence. <a href="https://github.com/doubleppereira/agentic-software-company">Source on GitHub</a>. Logo: <a href="brand/team-name.svg">with name</a>, <a href="brand/team.svg">without name</a>, <a href="brand/team-icon.svg">icon</a>, and for dark grounds <a href="brand/team-name-dark.svg">with name</a>, <a href="brand/team-dark.svg">without name</a>.</p>
 </footer>
 </body>
 </html>

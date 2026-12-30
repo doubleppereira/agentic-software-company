@@ -1,0 +1,106 @@
+#story { position: relative; color: var(--on-field); background: #0a4a54 }
+[data-scene="meet"], [data-scene="hire"] { --ground: #0a4a54 }
+[data-scene="ask"] { --ground: #f7c4cf }
+[data-scene="wake"] { --ground: #eef4f3 }
+[data-scene="check"] { --ground: #ff6242 }
+[data-scene="ship"] { --ground: #07363e }
+:is([data-scene="ask"], [data-scene="wake"], [data-scene="check"]) { color: #06262c }
+
+#stage { position: sticky; top: 0; height: 100svh; margin-bottom: -100svh; overflow: clip; background: #0a4a54 }
+#stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 500ms ease-out }
+#stage img { --size: min(51.8svh, 32.4vw); position: absolute; left: 73.5%; top: 45.4%; width: var(--size); height: var(--size); transform: translate(-50%, -50%) }
+@media screen {
+  html:not(.is-3d) [data-scene]:not([data-scene="meet"]) { background: var(--ground) }
+}
+.is-3d #stage canvas { opacity: 1 }
+.is-3d #stage img { opacity: 0; transition: opacity 300ms ease-out 300ms }
+
+[data-scene] { position: relative; min-height: 150svh; pointer-events: none }
+[data-scene="wake"] { min-height: 190svh }
+[data-scene="hire"] { min-height: 100svh }
+[data-scene] > div { position: sticky; top: 0; min-height: 100svh; display: grid; align-content: center; justify-items: start; padding: 6rem var(--gutter) }
+[data-scene] > div > * { max-width: min(35rem, 44vw) }
+[data-scene] :is(a, button, label, input, pre) { pointer-events: auto }
+[data-scene] > [data-away] * { pointer-events: none }
+[data-scene] :is(h1, h2) { font-size: clamp(2.75rem, 6.6vw, 6.25rem); line-height: 0.95; letter-spacing: -0.04em }
+[data-scene] :is(h1, h2) { max-width: min(46rem, 47vw) }
+[data-scene] :is(h1, h2) + p, [data-scene] h2 + .company { margin-top: 1.75rem }
+[data-scene] > div > p { font-size: clamp(1.125rem, 1rem + 0.5vw, 1.4375rem); line-height: 1.45 }
+[data-scene] pre { margin-top: 1.75rem; color: #e9f5f4 }
+
+#story .site { position: absolute; inset: 1.25rem var(--gutter) auto; max-width: none }
+#story .site a { color: inherit }
+
+#story p > a, #yes { display: inline-grid; place-items: center; min-height: 3.25rem; padding: 0 1.625rem; margin: 0.5rem 0.625rem 0 0; border: 2px solid currentColor; border-radius: 999px; font: 700 1.125rem var(--display); color: inherit; background: none; text-decoration: none; cursor: pointer; transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1) }
+#story p > a:first-child, #yes { background: #fff; border-color: #fff; color: #07363e }
+#story p > a:hover, #yes:hover { transform: translateY(-3px) }
+#story p > a:active, #yes:active { transform: scale(0.97) }
+#answer { min-height: 3em; font-size: 1.0625rem }
+html:not(.is-3d) :is(#yes, #answer) { display: none }
+
+[data-scene="wake"] .company { display: block }
+[data-scene="wake"] .sizes legend { color: inherit }
+[data-scene="wake"] .sizes label { border-color: #06262c }
+[data-scene="wake"] .sizes label:has(:checked) { background: #06262c; color: #fff }
+[data-scene="wake"] .sizes label:has([type="checkbox"]:checked) { background: var(--tomato); border-color: var(--tomato); color: #2b0a03 }
+[data-scene="wake"] .called { display: block; align-content: start; margin-top: 1.25rem; min-height: 7.5rem; font-size: 1.1875rem }
+[data-scene="wake"] .lanes { --on-field: #06262c; --on-field-quiet: #47605f }
+
+.is-3d .lanes, .is-3d .lanes > li, .is-3d .lanes ul { display: contents }
+.is-3d .lanes > li > p, .is-3d .lanes ul li::before, .is-3d .lanes > li::before, .is-3d .lanes > li::after { display: none }
+.is-3d .lanes ul li { position: absolute; left: 0; top: 0; display: block; width: max-content; max-width: 8rem; text-align: center; font-size: 0.9375rem; line-height: 1.15 }
+
+[data-scene="hire"] > div { padding-left: 53vw }
+[data-scene="hire"] h2 { max-width: min-content; font-size: clamp(2.75rem, 7.6vw, 7.5rem) }
+
+@media (max-aspect-ratio: 1) {
+  #stage img { --size: min(35svh, 60.9vw); left: 50%; top: 68.4% }
+  [data-scene] > div { align-content: start; padding-top: 5.5rem }
+  [data-scene] > div > *, [data-scene] :is(h1, h2) { max-width: none }
+  [data-scene] :is(h1, h2) { font-size: clamp(2.25rem, 10.5vw, 5.5rem) }
+  [data-scene="hire"] > div { padding-left: var(--gutter) }
+  #story .site a:not(:first-child, :last-child) { display: none }
+  #story p > a, #yes { padding: 0 1.25rem; min-height: 3rem; margin-right: 0.375rem }
+  .is-3d .lanes ul li { font-size: clamp(0.6875rem, 2.9vw, 1rem); max-width: 25vw }
+}
+
+@media (max-aspect-ratio: 1) and (max-height: 699px) {
+  #stage img { --size: min(27.8svh, 60.9vw); top: 74.4% }
+  [data-scene] > div { padding-top: 4.25rem }
+  [data-scene] :is(h1, h2) { font-size: clamp(1.75rem, 9.2vw, 3rem) }
+  [data-scene] :is(h1, h2) + p, [data-scene] h2 + .company, [data-scene] pre { margin-top: 0.75rem }
+  [data-scene] > div > p, [data-scene="wake"] .called { font-size: 1rem; line-height: 1.35 }
+  [data-scene="wake"] .called { margin-top: 0.75rem }
+  .sizes legend { margin-bottom: 0.25rem }
+  [data-scene="wake"] .sizes { gap: 0.375rem }
+  [data-scene="wake"] .sizes label { min-width: 2.75rem; padding: 0 0.625rem }
+  .is-3d .lanes ul li { max-width: none; font-size: 0.6875rem; line-height: 1.05 }
+}
+
+@media (max-width: 389px) {
+  #story .site a:last-child { display: none }
+}
+
+@media (max-width: 359px) {
+  #story p > a { padding: 0 0.875rem; font-size: 1rem; margin-right: 0.25rem }
+}
+
+.no-3d #stage { position: absolute; inset: 0 0 auto; margin: 0 }
+.no-3d [data-scene] { min-height: 0 }
+.no-3d [data-scene="meet"] { min-height: 100svh; display: grid }
+.no-3d [data-scene] > div { position: relative; min-height: 0 }
+.no-3d [data-scene="wake"] .company { max-width: none }
+
+@media (scripting: none) {
+  #stage { position: absolute; inset: 0 0 auto; margin: 0 }
+  [data-scene] { min-height: 0 }
+  [data-scene="meet"] { min-height: 100svh; display: grid }
+  [data-scene] > div { position: relative; min-height: 0 }
+  [data-scene="wake"] .company { max-width: none }
+}
+
+@media print {
+  #stage { display: none }
+  #story, [data-scene] { color: #000; background: none; min-height: 0 }
+  [data-scene] > div { position: static; min-height: 0; padding: 1rem 0; opacity: 1 !important }
+}

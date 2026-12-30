@@ -27,11 +27,12 @@ export const checkLinks = (tags: readonly Tag[], readLinked: ReadLinked): readon
   const ownIds = idsOf(tags);
   return tags.flatMap(({ name, attributes, start }) => {
     const href = name === "a" ? attributes.get("href") : undefined;
-    const brand = name === "link" && attributes.get("href")?.endsWith("/brand.css") ? attributes.get("href") : undefined;
+    const isOwnFile = attributes.get("rel") === "icon" || attributes.get("href")?.endsWith("/brand.css");
+    const linked = name === "link" && isOwnFile ? attributes.get("href") : undefined;
     const source = name === "script" ? undefined : attributes.get("src");
     return [
       ...(href === undefined ? [] : checkAnchor(href, ownIds, readLinked)),
-      ...(brand === undefined ? [] : checkSource(brand, readLinked)),
+      ...(linked === undefined ? [] : checkSource(linked, readLinked)),
       ...(source === undefined ? [] : checkSource(source, readLinked)),
     ].map((message) => ({ at: start, message }));
   });

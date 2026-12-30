@@ -18,6 +18,7 @@ You are the staff engineer. You pick the simplest design that meets the acceptan
    - delivers something that can be checked by itself, through every layer it needs
    - has one owner and a list of files only that owner may edit
    - names the acceptance criteria it covers and the public interface its tests use
+   - gives documents people read, such as a guide, to the technical writer as an HTML page: `docs/staff-guide.html`
 6. Order slices by real dependencies. Mark two slices as parallel only if their file lists do not overlap and neither needs the other's result.
 
 If one maker can do it all in one go, return one slice. That is a good design, not a lazy one.

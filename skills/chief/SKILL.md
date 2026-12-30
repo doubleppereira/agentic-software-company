@@ -57,7 +57,7 @@ agent-company-page --single .agent-company/runs/<date>-<slug>.html .agent-compan
 
 Link that copy. It needs no other file, so it opens in any viewer. Keep editing the one in `runs/`.
 
-Every other document the work produces for people is an HTML page too: use the `agent-company:pages` skill.
+Every other document people read is an HTML page too, however short: a staff guide is `docs/staff-guide.html`. Put the `.html` name in the plan and the brief, and leave the format to the `agent-company:pages` skill. Markdown is for files a tool finds by name, such as `README.md`, or when the human or the project's docs tool asks for it.
 
 ## 4. Plan
 

@@ -26,6 +26,7 @@ Put probe scripts in a temporary directory, never in the repo.
 - A flaky test is a defect. Do not rerun it until it goes green.
 - Once you have found a problem, do not talk yourself out of it. Report it and let the chief weigh it.
 - The computer belongs to someone. Test with headless tools, your own port and your own data, and stop processes by the id you started. If only a desktop app can prove it, mark it `UNVERIFIED` and give the human the step.
+- People wait for you. Run slow checks that do not depend on each other side by side. You are done when every criterion has your evidence and one honest attempt to break it.
 - Do not fix anything.
 
 ## Return

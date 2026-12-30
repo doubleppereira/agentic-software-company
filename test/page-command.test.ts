@@ -112,6 +112,56 @@ describe("a project's own brand", () => {
 });
 
 describe("agent-company-page --single", () => {
+  it("carries the page's icon", () => {
+    const icon = "<svg xmlns='http://www.w3.org/2000/svg'/>";
+    const page = html("<p>x</p>").replace("<script", '<link rel="icon" href="brand/icon.svg" type="image/svg+xml">\n<script');
+    const { run, read } = project({ "plan.html": page, "brand/icon.svg": icon });
+    assert.equal(run("--single", "plan.html", "out.html").status, 0);
+    const output = read("out.html") ?? "";
+    assert.ok(output.includes(`<link rel="icon" href="data:image/svg+xml;base64,${Buffer.from(icon).toString("base64")}">`));
+    assert.equal(output.includes("brand/icon.svg"), false);
+    assert.equal(output.match(/<style>/g)?.length, 2);
+  });
+
+  [
+    '<link href="i.svg" rel="icon">',
+    "<link rel='icon' href='i.svg'>",
+    '<link sizes="any" rel="icon" type="image/svg+xml" href="i.svg">',
+    "<link rel=icon href=i.svg>",
+    '<link\nrel="icon"\nhref="i.svg">',
+    '<LINK REL="icon" HREF="i.svg">',
+  ].forEach((link) =>
+    it(`carries the icon in ${link.replaceAll("\n", " ")}`, () => {
+      const { run, read } = project({ "plan.html": html("<p>x</p>").replace("<script", `${link}\n<script`), "i.svg": "<svg/>" });
+      assert.equal(run("--single", "plan.html", "out.html").status, 0);
+      const output = read("out.html") ?? "";
+      assert.match(output, /<link [^>]*href=["']data:image\/svg\+xml;base64,PHN2Zy8\+["']/);
+      assert.equal(output.match(/<style>/g)?.length, 2);
+    }),
+  );
+
+  it("carries a style however its link is written", () => {
+    const page = html("<p>x</p>").replace('<link rel="stylesheet" href="page-kit/page.css">', "<link\nrel='stylesheet' href='page-kit/page.css'>");
+    const { run, read } = project({ "plan.html": page });
+    assert.equal(run("--single", "plan.html", "out.html").status, 0);
+    assert.equal(read("out.html").match(/<style>/g)?.length, 2);
+    assert.doesNotMatch(read("out.html"), /<link/);
+  });
+
+  [
+    ["shot.2.jpg", "image/jpeg"],
+    ["shot.JPEG", "image/jpeg"],
+    ["shot.gif", "image/gif"],
+    ["shot.webp", "image/webp"],
+    ["shot", "application/octet-stream"],
+  ].forEach(([file = "", type = ""]) =>
+    it(`embeds ${file} as ${type}`, () => {
+      const { run, read } = project({ "plan.html": html(`<img alt="" src="${file}">`), [file]: "x" });
+      assert.equal(run("--single", "plan.html", "out.html").status, 0);
+      assert.ok(read("out.html")?.includes(`src="data:${type};base64,eA=="`));
+    }),
+  );
+
   const pixel = "iVBORw0KGgo=";
   const single = () => {
     const shared = project({ "plan.html": html('<img alt="" src="shot.png"><img src=\'my%20shot.svg\' alt=""><p>costs $&amp; $1</p>') });

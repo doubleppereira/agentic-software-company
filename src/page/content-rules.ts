@@ -13,8 +13,8 @@ const checkElement = ({ name, attributes }: Tag): readonly string[] => {
   if (name === "script" && !KIT_FILE.test(attributes.get("src") ?? "")) {
     return ["<script> is not allowed, only page-kit/page.js. Escape < as &lt; in copied text"];
   }
-  if (name === "link" && !KIT_FILE.test(attributes.get("href") ?? "")) {
-    return ["<link> may only load page.css, fonts.css and brand.css from page-kit/"];
+  if (name === "link" && attributes.get("rel") !== "icon" && !KIT_FILE.test(attributes.get("href") ?? "")) {
+    return ["<link> may only load an icon, or page.css, fonts.css and brand.css from page-kit/"];
   }
   return [];
 };

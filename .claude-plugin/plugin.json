@@ -1,8 +1,8 @@
 {
   "name": "agent-company",
   "displayName": "Agentic Software Company",
-  "version": "0.1.0",
-  "description": "A small software company inside Claude Code. A Chief of Staff sizes the work, brings in only the specialists it needs, and stops for you at two gates.",
+  "version": "0.2.0",
+  "description": "One Chief of Staff, nine specialists, no ticket spam. A Claude Code plugin that works like a small software company: it sizes your request, wakes only the people it needs, has QA check the work independently, writes docs as designed HTML, and ships nothing without your yes.",
   "author": {
     "name": "Pedro Pereira",
     "url": "https://github.com/doubleppereira"

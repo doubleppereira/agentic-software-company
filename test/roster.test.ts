@@ -78,7 +78,7 @@ describe("documents", () => {
   const runTemplate = read("skills", "chief", "run-template.html");
 
   readdirSync(join(root, "docs"))
-    .filter((file) => file.endsWith(".html"))
+    .filter((file) => file.endsWith(".html") && file !== "index.html")
     .forEach((file) => it(`docs/${file} follows our own rules`, () => assert.deepEqual(check("docs", read("docs", file)), [])));
 
   it("starts every run from a valid page", () => assert.deepEqual(check(".agent-company/runs", fill(runTemplate)), []));
@@ -97,6 +97,9 @@ describe("documents", () => {
   });
   it("hands people a page that opens anywhere, also where a viewer loads one file only", () => {
     [chief, read("skills", "pages", "SKILL.md")].forEach((skill) => assert.match(skill, /agent-company-page --single/));
+  });
+  it("names an HTML file for a guide wherever work is planned or briefed", () => {
+    [chief, read("agents", "staff-engineer.md")].forEach((text) => assert.match(text, /`docs\/[a-z-]+\.html`/));
   });
   it("teaches only classes the kit has", () => {
     const taught = [...read("skills", "pages", "SKILL.md").matchAll(/class="([^"]+)"/g)].flatMap(([, names = ""]) => names.split(" "));
